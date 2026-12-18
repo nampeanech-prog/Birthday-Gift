@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+<audio id="music" src="assets/music/song.mp3" loop preload="none"></audio>
+<button id="musicBtn" class="icon-btn" aria-label="Play or pause music">♪</button>
+<nav id="dots" aria-label="Sections"></nav>
+
+<!-- 0: Password gate (disabled when PASSWORD is empty in script.js) -->
+<section class="screen" id="s0" hidden>
+  <div class="card"><h2>Secret word</h2><p>Only you know it 💌</p>
+  <input id="pw" type="password" placeholder="Type the secret word" autocomplete="off">
+  <button class="btn" id="pwBtn">Unlock</button><p id="pwErr" class="err" role="alert"></p></div>
+</section>
+
+<!-- 1: Welcome -->
+<section class="screen" id="s1">
+  <div class="card">
+    <svg class="glow-heart" viewBox="0 0 32 29"><path d="M16 28C5 19 1 14 1 8.5 1 4 4.4 1 8.3 1c3 0 5.7 1.7 7.7 4.6C18 2.700 20.700 1 23.700 1 27.600 1 31 4 31 8.500 31 14 27 19 16 28z" fill="#D94F82"/></svg>
+    <p class="script small">A little secret for</p>
+    <h1 class="script big" id="herName">My Love</h1>
+    <p id="countdown" class="muted"></p>
+    <button class="btn" data-next>Enter My World</button>
+  </div>
+</section>
+
+<!-- 2: Birthday -->
+<section class="screen" id="s2" hidden>
+  <div class="card">
+    <h1 class="bday" id="bdayTitle" aria-label="Happy Birthday"></h1>
+    <img class="portrait" id="portrait" alt="Her beautiful photo">
+    <p id="bdayMsg"></p>
+    <button class="btn ghost" id="confettiBtn">More confetti 🎉</button>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 3: Letter -->
+<section class="screen" id="s3" hidden>
+  <div class="card">
+    <h2>A letter for you</h2>
+    <button class="env" id="env" aria-label="Open the love letter" aria-expanded="false">
+      <span class="flap"></span><span class="pocket">💌</span>
+    </button>
+    <p class="muted" id="envHint">Tap the envelope</p>
+    <article class="letter" id="letter"><p id="letterText"></p><p class="script sign" id="sign"></p></article>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 4: Memories -->
+<section class="screen" id="s4" hidden>
+  <div class="card">
+    <h2>Our memories</h2>
+    <figure class="polaroid" id="polaroid"><img id="galImg" alt=""><figcaption id="galCap"></figcaption></figure>
+    <p class="muted" id="galCount"></p>
+    <div class="row">
+      <button class="btn small" id="prev" aria-label="Previous photo">‹</button>
+      <button class="btn small ghost" id="slide">▶ Slideshow</button>
+      <button class="btn small" id="next" aria-label="Next photo">›</button>
+    </div>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 5: Reasons -->
+<section class="screen" id="s5" hidden>
+  <div class="card">
+    <h2>Reasons I love you</h2>
+    <button class="big-heart" id="reasonHeart" aria-label="Reveal a reason">❤</button>
+    <p class="reason" id="reasonText" aria-live="polite">Tap the heart</p>
+    <div class="bar"><i id="reasonBar"></i></div>
+    <p class="muted" id="reasonCount"></p>
+    <p class="final-msg" id="reasonFinal" hidden></p>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 6: Cake -->
+<section class="screen" id="s6" hidden>
+  <div class="card">
+    <h2>Make a wish</h2>
+    <div class="cake" id="cake">
+      <div class="candles"><button class="candle" aria-label="Blow candle 1"><i class="flame"></i></button><button class="candle" aria-label="Blow candle 2"><i class="flame"></i></button><button class="candle" aria-label="Blow candle 3"><i class="flame"></i></button></div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="plate"></div>
+    </div>
+    <p class="muted" id="cakeHint">Tap the candles (or the button) to blow them out</p>
+    <button class="btn ghost" id="blow">Blow out candles</button>
+    <p class="final-msg" id="wishMsg" hidden></p>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 7: Gifts -->
+<section class="screen" id="s7" hidden>
+  <div class="card">
+    <h2>Mystery gifts</h2>
+    <div class="gifts" id="gifts"></div>
+    <p class="muted" id="giftCount"></p>
+    <button class="btn" data-next>Continue</button>
+  </div>
+</section>
+
+<!-- 8: Final -->
+<section class="screen" id="s8" hidden>
+  <div class="card">
+    <h2>One last surprise</h2>
+    <p class="muted">Scratch to reveal 💗</p>
+    <div class="scratch"><p id="finalMsg"></p><canvas id="scratch" aria-label="Scratch area"></canvas></div>
+    <button class="btn ghost" id="revealBtn">Reveal it</button>
+    <button class="btn" id="replay">Replay from the start</button>
+  </div>
+</section>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="card"><p id="modalText"></p><button class="btn" id="modalClose">Close</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
